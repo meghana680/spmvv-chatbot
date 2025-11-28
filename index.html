@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Campus Help Chatbot</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="ml_chat.js"></script>
+
+</head>
+<body>
+<div class="app-container">
+    <header class="app-header">
+        <div class="logo-section">
+            <div class="avatar-circle" id="botAvatar">AI</div>
+            <div>
+                <h1>Campus Help Chatbot</h1>
+                <p class="subtitle">Ask anything about the university</p>
+            </div>
+        </div>
+        <button id="openUniBtn" class="primary-btn">Open University Website</button>
+    </header>
+
+    <main class="chat-layout">
+        <section class="chat-section">
+            <div id="messages" class="messages"></div>
+            <form id="chatForm" class="input-bar">
+                <input id="userInput" type="text" placeholder="Type your question here..." autocomplete="off" required />
+                <button type="submit" class="primary-btn">Send</button>
+            </form>
+            <div class="hint">
+                Tip: Try asking <span class="code">Where is the MCA block office?</span>
+            </div>
+        </section>
+
+        <aside class="side-panel">
+            <h2>QR Code (Scan to open chatbot)</h2>
+            <p>
+                This is a placeholder. Generate a QR code that points to this
+                <span class="code">index.html</span> file (or hosted URL) and save it as
+                <span class="code">assets/qr.png</span>. It will appear below.
+            </p>
+            <div class="qr-wrapper">
+                <img src="assets/qr.png" alt="QR code for chatbot" onerror="this.style.display='none'; document.getElementById('qrNotice').style.display='block';" />
+                <div id="qrNotice" class="qr-notice">
+                    QR image not found. Add <span class="code">assets/qr.png</span> to show code.
+                </div>
+            </div>
+
+            <h2>About this Bot</h2>
+            <ul class="steps-list">
+                <li>1. Scan QR code on the display board.</li>
+                <li>2. Chatbot opens on your mobile.</li>
+                <li>3. Ask your question using text.</li>
+                <li>4. Bot answers using FAQs and website info.</li>
+                <li>5. Answer is spoken aloud (text-to-speech).</li>
+            </ul>
+        </aside>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

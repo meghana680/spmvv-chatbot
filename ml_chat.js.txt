@@ -1,0 +1,62 @@
+let mlReady = false;
+let tfidfMatrix = [];
+let faqTexts = [];
+
+// Convert dataset into TF-IDF vectors
+
+async function initML() {
+    faqTexts = faqs.map(item => item.question.toLowerCase());
+    const analyzer = window.nlpCompromise || null;
+
+    // Simple TF-IDF
+    const vocab = new Set(faqTexts.join(" ").split(/\W+/));
+    const vocabList = [...vocab];
+
+    tfidfMatrix = faqTexts.map(text => {
+        const words = text.split(/\W+/);
+        return vocabList.map(word => {
+            const count = words.filter(w => w === word).length;
+            return count / words.length;
+        });
+    });
+
+    mlReady = true;
+    console.log("ML Model Ready");
+}
+
+// Cosine Similarity
+function cosineSimilarity(vec1, vec2) {
+    let dot = 0, a = 0, b = 0;
+    for (let i = 0; i < vec1.length; i++) {
+        dot += vec1[i] * vec2[i];
+        a += vec1[i] * vec1[i];
+        b += vec2[i] * vec2[i];
+    }
+    return dot / (Math.sqrt(a) * Math.sqrt(b) || 1);
+}
+
+function findMLAnswer(question) {
+    if (!mlReady) return "Model loading... try again.";
+
+    const q = question.toLowerCase();
+    const vocab = [...new Set(faqTexts.join(" ").split(/\W+/))];
+
+    const qVec = vocab.map(word =>
+        q.split(/\W+/).filter(w => w === word).length / q.length
+    );
+
+    let bestScore = 0;
+    let bestIndex = -1;
+
+    tfidfMatrix.forEach((vec, i) => {
+        const score = cosineSimilarity(vec, qVec);
+        if (score > bestScore) {
+            bestScore = score;
+            bestIndex = i;
+        }
+    });
+
+    return bestScore > 0.05
+        ? faqs[bestIndex].answer
+        : "🤔 I don't know that yet. Check the university site.";
+}
